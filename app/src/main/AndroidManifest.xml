@@ -5,13 +5,19 @@
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="androidmirella"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Androidmirella"
+        android:usesCleartextTraffic="true"
         tools:targetApi="31">
+        <activity
+            android:name=".TelaPrincipal"
+            android:exported="false"
+            android:theme="@style/AppTheme"/>
         <activity
             android:name=".Tela_Perfil"
             android:exported="false"
@@ -19,7 +25,7 @@
         <activity
             android:name=".FormCadastro"
             android:exported="false"
-            android:theme="@style/AppTheme"/>
+            android:theme="@style/AppTheme" />
         <activity
             android:name=".FormLogin"
             android:exported="true"

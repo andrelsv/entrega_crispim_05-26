@@ -31,7 +31,7 @@
             app:layout_constraintTop_toBottomOf="@id/logo" />
 
         <EditText
-            android:id="@+id/edit_email"
+            android:id="@+id/edit_email_login"
             style="@style/Edit_Text"
             android:hint="E-mail"
             android:drawableRight="@drawable/email"
@@ -42,7 +42,7 @@
             app:layout_constraintTop_toTopOf="@id/containercomponens" />
 
         <EditText
-            android:id="@+id/edit_senha"
+            android:id="@+id/edit_senha_login"
             style="@style/Edit_Text"
             android:hint="Senha"
             android:drawableRight="@drawable/album"
@@ -50,7 +50,7 @@
             android:inputType="textPassword"
             app:layout_constraintStart_toStartOf="@+id/containercomponens"
             app:layout_constraintEnd_toEndOf="@+id/containercomponens"
-            app:layout_constraintTop_toBottomOf="@+id/edit_email" />
+            app:layout_constraintTop_toBottomOf="@+id/edit_email_login" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/bt_entrada"
@@ -58,7 +58,7 @@
             style="@style/button"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edit_senha" />
+            app:layout_constraintTop_toBottomOf="@id/edit_senha_login" />
 
         <ProgressBar
             android:id="@+id/progressbar"
