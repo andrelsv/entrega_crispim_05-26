@@ -19,7 +19,7 @@
             android:exported="false"
             android:theme="@style/AppTheme"/>
         <activity
-            android:name=".Tela_Perfil"
+            android:name=".TelaPerfil"
             android:exported="false"
             android:theme="@style/Theme.Androidmirella" />
         <activity

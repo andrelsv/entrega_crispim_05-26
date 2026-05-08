@@ -1,13 +1,16 @@
 package br.com.faculdade.imepac
 
+import android.content.Intent // <-- Import da Intent adicionado!
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log.e
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView // <-- Import do TextView
+import android.widget.Toast // <-- Sugiro Toast aqui para a mensagem não sumir com a troca de tela
 import com.google.android.material.snackbar.Snackbar
-import com.google.firebase.auth.FirebaseAuth // <-- Import adicionado aqui!
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
 class FormCadastro : AppCompatActivity() {
@@ -16,6 +19,7 @@ class FormCadastro : AppCompatActivity() {
     private lateinit var edit_email: EditText
     private lateinit var edit_senha: EditText
     private lateinit var btnCadastrar: Button
+    private lateinit var textJaTemConta: TextView // <-- Declarando a nova variável
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,6 +31,15 @@ class FormCadastro : AppCompatActivity() {
         edit_email = findViewById(R.id.edit_email)
         edit_senha = findViewById(R.id.edit_senha)
         btnCadastrar = findViewById(R.id.bt_cadastrar)
+        textJaTemConta = findViewById(R.id.text_ja_tem_conta) // <-- Linkando com o XML
+
+        // Ação de clique no texto "Já tem conta? Faça login"
+        textJaTemConta.setOnClickListener {
+            // Cria a intenção de ir dessa tela (this) para a tela de Login
+            val intent = Intent(this, FormLogin::class.java)
+            startActivity(intent)
+            finish() // Encerra a tela de cadastro para o usuário não voltar pra cá ao apertar o botão de voltar do celular
+        }
 
         btnCadastrar.setOnClickListener {
             val nome = edit_nome.text.toString().trim()
@@ -51,16 +64,24 @@ class FormCadastro : AppCompatActivity() {
             .addOnCompleteListener { task ->
                 if (task.isSuccessful){
                     salvarDadosUsuario()
-                    val mensagemOk = "Cadastro realizado com sucesso"
-                    val snackbar = Snackbar.make(it, mensagemOk, Snackbar.LENGTH_LONG)
-                    snackbar.show()
+
+                    // Como vamos mudar de tela, o Snackbar pode desaparecer antes do usuário ler.
+                    // O Toast é uma boa alternativa aqui!
+                    Toast.makeText(this, "Cadastro realizado com sucesso", Toast.LENGTH_LONG).show()
+
+                    // Redirecionando para o login após cadastrar com sucesso
+                    val intent = Intent(this, FormLogin::class.java)
+                    startActivity(intent)
+                    finish() // Fecha a tela de cadastro
+
                 } else {
-                    val mensagemErro = "Erro ao cadastrar usuário"
+                    val mensagemErro = "Usuário Existente"
                     val snackbar = Snackbar.make(it, mensagemErro, Snackbar.LENGTH_LONG)
                     snackbar.show()
                 }
             }
     }
+
     fun salvarDadosUsuario() {
         val db = FirebaseFirestore.getInstance()
         val nome = edit_nome.text.toString().trim()
@@ -77,11 +98,11 @@ class FormCadastro : AppCompatActivity() {
                 .addOnSuccessListener { documentReference ->
                     println("Documento adicionado com ID: ${documentReference.id}")
                 }
-                .addOnFailureListener { e ->// Ocorreu um erre ao adicionar
+                .addOnFailureListener { e ->
                     println("Erro ao adicionar documento: $e")
                 }
         } else {
-                println("Erro na autenticação")
-            }
+            println("Erro na autenticação")
         }
     }
+}
