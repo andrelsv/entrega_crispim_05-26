@@ -9,6 +9,58 @@
     android:background="@color/white"
     tools:context=".TelaPrincipal">
 
+    <!-- Engrenagem grande no fundo (marca d'água) atrás dos botões -->
+    <ImageView
+        android:id="@+id/dec_gear_fundo"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_marginEnd="-60dp"
+        android:alpha="0.12"
+        android:src="@drawable/ic_gear"
+        app:tint="@color/rosa"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Chave inglesa diagonal no topo esquerdo -->
+    <ImageView
+        android:id="@+id/dec_wrench_topo"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginStart="-20dp"
+        android:layout_marginTop="-15dp"
+        android:rotation="180"
+        android:alpha="0.85"
+        android:src="@drawable/ic_wrench"
+        app:tint="@color/rosa"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Chave inglesa diagonal no rodapé direito (oposta) -->
+    <ImageView
+        android:id="@+id/dec_wrench_baixo"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginEnd="-20dp"
+        android:layout_marginBottom="-15dp"
+        android:alpha="0.85"
+        android:src="@drawable/ic_wrench"
+        app:tint="@color/rosa"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Faixa de fundo do título (estilo placa industrial) -->
+    <View
+        android:id="@+id/dec_faixa_titulo"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_marginTop="40dp"
+        android:background="@color/roxoescuro"
+        android:alpha="0.92"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <!-- Ícone de Perfil no canto superior direito -->
     <ImageView
         android:id="@+id/ic_perfil"
@@ -17,20 +69,21 @@
         android:layout_marginTop="24dp"
         android:layout_marginEnd="24dp"
         android:src="@drawable/person"
-        app:tint="@color/rosa"
+        app:tint="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Título da Floricultura -->
+    <!-- Título -->
     <TextView
         android:id="@+id/text_boas_vindas"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Floricultura"
-        android:textColor="@color/rosa"
-        android:textSize="36sp"
+        android:text="GARAGEM DO ANDRÉ"
+        android:textColor="@color/white"
+        android:textSize="28sp"
         android:textStyle="bold"
-        android:layout_marginTop="60dp"
+        android:letterSpacing="0.08"
+        android:layout_marginTop="65dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -39,10 +92,11 @@
         android:id="@+id/text_subtitulo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="O que você procura hoje?"
-        android:textColor="@color/roxo"
-        android:textSize="18sp"
+        android:layout_marginTop="4dp"
+        android:text="« Seu carro em boas mãos »"
+        android:textColor="@color/lilas"
+        android:textSize="14sp"
+        android:textStyle="italic"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/text_boas_vindas" />
@@ -52,26 +106,26 @@
         android:id="@+id/linearLayout_opcoes"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="60dp"
         android:orientation="vertical"
-        app:layout_constraintTop_toBottomOf="@+id/text_subtitulo"
+        app:layout_constraintTop_toBottomOf="@+id/dec_faixa_titulo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/bt_buques"
             style="@style/button"
-            android:text="Buquês de Flores" />
+            android:text="Mecânica Geral" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/bt_plantas"
             style="@style/button"
-            android:text="Plantas de Vaso" />
+            android:text="Funilaria &amp; Pintura" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/bt_presentes"
             style="@style/button"
-            android:text="Cestas e Presentes" />
+            android:text="Troca de Óleo" />
 
     </LinearLayout>
 

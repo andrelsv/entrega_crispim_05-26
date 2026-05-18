@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "android-mirella"
+rootProject.name = "android-andre"
 include(":app")
  

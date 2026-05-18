@@ -8,10 +8,10 @@
         android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="androidmirella"
+        android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Androidmirella"
+        android:theme="@style/Theme.Androidandre"
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
@@ -21,7 +21,7 @@
         <activity
             android:name=".TelaPerfil"
             android:exported="false"
-            android:theme="@style/Theme.Androidmirella" />
+            android:theme="@style/Theme.Androidandre" />
         <activity
             android:name=".FormCadastro"
             android:exported="false"
@@ -29,7 +29,7 @@
         <activity
             android:name=".FormLogin"
             android:exported="true"
-            android:label="Mirella"
+            android:label="@string/app_name"
             android:theme="@style/AppTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

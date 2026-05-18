@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "893182538549",
-    "project_id": "projeto-imepac-mirella",
-    "storage_bucket": "projeto-imepac-mirella.firebasestorage.app"
+    "project_number": "897556355986",
+    "project_id": "projeto-imepac-andre",
+    "storage_bucket": "projeto-imepac-andre.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:893182538549:android:857b7bbd1690798131927c",
+        "mobilesdk_app_id": "1:897556355986:android:4491f0c7c8e80a5ed77f4b",
         "android_client_info": {
           "package_name": "br.com.faculdade.imepac"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBu6j_3fyGu0ex53c3QLVfyo8Kk7AnaZPs"
+          "current_key": "AIzaSyByoDz9Q4tgSo1b8tkkaj4WcuLTQlYBLnc"
         }
       ],
       "services": {

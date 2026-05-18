@@ -94,12 +94,13 @@ class FormCadastro : AppCompatActivity() {
                 "uid" to usuarioID
             )
             db.collection("Usuarios")
-                .add(usuarios)
-                .addOnSuccessListener { documentReference ->
-                    println("Documento adicionado com ID: ${documentReference.id}")
+                .document(usuarioID)
+                .set(usuarios)
+                .addOnSuccessListener {
+                    println("Documento salvo com ID: $usuarioID")
                 }
                 .addOnFailureListener { e ->
-                    println("Erro ao adicionar documento: $e")
+                    Toast.makeText(this, "Erro ao salvar perfil: ${e.message}", Toast.LENGTH_LONG).show()
                 }
         } else {
             println("Erro na autenticação")
